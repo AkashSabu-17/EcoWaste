@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EcoWaste</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="dashboard-page">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html" class="logo">♻️ EcoWaste</a>
+            </div>
+            <ul class="nav-links">
+                <li><span class="welcome-text">Welcome, <span id="userName">User</span></span></li>
+                <li><a href="#" id="logoutBtn" class="nav-link btn-secondary">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#dashboard" class="menu-link active" data-section="dashboard">📊 Dashboard</a></li>
+                <li><a href="#bookings" class="menu-link" data-section="bookings">📅 My Bookings</a></li>
+                <li><a href="#reports" class="menu-link" data-section="reports">📸 My Reports</a></li>
+                <li><a href="#profile" class="menu-link" data-section="profile">👤 Profile</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="dashboard-section active">
+                <h2>Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Pickups</h3>
+                        <p class="stat-number">12</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Scheduled Pickups</h3>
+                        <p class="stat-number">2</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Reports Filed</h3>
+                        <p class="stat-number">3</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Environmental Points</h3>
+                        <p class="stat-number">245</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <a href="#bookPickup" class="btn btn-primary" onclick="switchSection('book-pickup')">Book Waste Pickup</a>
+                        <a href="#report" class="btn btn-danger" onclick="switchSection('report')">Report Violation</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Book Pickup Section -->
+            <section id="book-pickup-section" class="dashboard-section">
+                <h2>Book Waste Pickup</h2>
+                <form id="bookingForm" class="dashboard-form">
+                    <div class="form-group">
+                        <label for="pickupDate">Preferred Pickup Date</label>
+                        <input type="date" id="pickupDate" name="pickupDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pickupTime">Preferred Time Slot</label>
+                        <select id="pickupTime" name="pickupTime" required>
+                            <option value="">Select a time slot</option>
+                            <option value="morning">Morning (8 AM - 12 PM)</option>
+                            <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+                            <option value="evening">Evening (4 PM - 8 PM)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wasteType">Type of Waste</label>
+                        <select id="wasteType" name="wasteType" required>
+                            <option value="">Select waste type</option>
+                            <option value="general">General/Mixed Waste</option>
+                            <option value="organic">Organic Waste</option>
+                            <option value="recyclable">Recyclable Materials</option>
+                            <option value="hazardous">Hazardous Waste</option>
+                            <option value="bulky">Bulky Items</option>
+                            <option value="electronic">Electronic Waste</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wasteQuantity">Estimated Quantity</label>
+                        <input type="text" id="wasteQuantity" name="wasteQuantity" placeholder="e.g., 2 bags, 1 container">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialNotes">Special Notes</label>
+                        <textarea id="specialNotes" name="specialNotes" rows="4" placeholder="Any special instructions..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                </form>
+            </section>
+
+            <!-- Report Violation Section -->
+            <section id="report-section" class="dashboard-section">
+                <h2>Report Unauthorized Waste Disposal</h2>
+                <form id="reportForm" class="dashboard-form">
+                    <div class="form-group">
+                        <label for="reportDate">Date of Incident</label>
+                        <input type="date" id="reportDate" name="reportDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reportLocation">Location of Incident</label>
+                        <input type="text" id="reportLocation" name="reportLocation" placeholder="Address or landmark" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reportDescription">Description</label>
+                        <textarea id="reportDescription" name="reportDescription" rows="4" placeholder="Describe the unauthorized waste disposal incident..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="personName">Person Name (if known)</label>
+                        <input type="text" id="personName" name="personName" placeholder="Leave blank if unknown">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicleNumber">Vehicle Number/License Plate (if known)</label>
+                        <input type="text" id="vehicleNumber" name="vehicleNumber" placeholder="Leave blank if unknown">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactNumber">Contact Number</label>
+                        <input type="tel" id="contactNumber" name="contactNumber" placeholder="Your phone number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photo">Upload Photo/Video</label>
+                        <input type="file" id="photo" name="photo" accept="image/*,video/*" required>
+                        <small>Attach evidence of the violation (photo or video)</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger">Submit Report</button>
+                </form>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile-section" class="dashboard-section">
+                <h2>My Profile</h2>
+                <div class="profile-info">
+                    <div class="profile-field">
+                        <label>Full Name</label>
+                        <p id="profileName">John Doe</p>
+                    </div>
+                    <div class="profile-field">
+                        <label>Email</label>
+                        <p id="profileEmail">john@example.com</p>
+                    </div>
+                    <div class="profile-field">
+                        <label>Phone</label>
+                        <p id="profilePhone">+1 (555) 000-0000</p>
+                    </div>
+                    <div class="profile-field">
+                        <label>Address</label>
+                        <p id="profileAddress">123 Main Street, New York, NY 10001</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
